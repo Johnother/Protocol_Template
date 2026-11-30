@@ -1,29 +1,58 @@
 \newpage
 \appendix
 \appendixpage
-\renewcommand{\sectionautorefname}{Appendix}
-\section{Measuring protocol sheets}
-\label{app:sheet}
+\addsec{A \quad Measurement protocol sheets}
+\refstepcounter{appendixsec}
+\label{app:sheets}
 
-\newcounter{pdfpage}
-\setcounter{pdfpage}{0}
+% Standard BB84 without Eve
+\clearpage
+\refstepcounter{appendixpdf} 
+\label{pdf:noEve1}
+\refstepcounter{appendixpdfpage}           
+\label{pdf:noEve1:p1}       
+\includepdf[pages=1]{part1-noEve.pdf}
 
-\newcommand{\addpdfpages}[2]{
-  \includepdf[
-      pages=-,
-      pagecommand={
-          \stepcounter{pdfpage}
-          \thispagestyle{plain}
-          \phantomsection
-          \label{#2\thepdfpage}
-      }%
-  ]{#1}%
-}
+\clearpage
+\refstepcounter{appendixpdfpage}      
+\label{pdf:noEve1:p2}    
+\includepdf[pages=2]{part1-noEve.pdf}
 
-\addpdfpages{part1-noEve.pdf}{subapp:sheetpg:}
+% Standard BB84 with Eve, for Alice reference noEve1:p1
+\clearpage
+\refstepcounter{appendixpdf} 
+\label{pdf:Eve1}
+\refstepcounter{appendixpdfpage}           
+\label{pdf:Eve1:p2}       
+\includepdf[pages=2]{part1-Eve.pdf}
 
-\addpdfpages{part1-Eve.pdf}{subapp:sheetpg:}
+\clearpage
+\refstepcounter{appendixpdfpage}            
+\label{pdf:Eve1:p3}    
+\includepdf[pages=3]{part1-Eve.pdf}
 
-\addpdfpages{part2-noEve.pdf}{subapp:sheetpg:}
+% Decoy BB84 without Eve
+\clearpage
+\refstepcounter{appendixpdf} 
+\label{pdf:noEve2}
+\refstepcounter{appendixpdfpage}           
+\label{pdf:noEve2:p1}       
+\includepdf[pages=1]{part2-noEve.pdf}
 
-\addpdfpages{part2-Eve.pdf}{subapp:sheetpg:}
+\clearpage
+\refstepcounter{appendixpdfpage}          
+\label{pdf:noEve2:p2}    
+\includepdf[pages=2]{part2-noEve.pdf}
+
+% Decoy BB84 with Eve, for Alice reference noEve2:p1
+\clearpage
+\refstepcounter{appendixpdf} 
+\label{pdf:Eve2}
+\refstepcounter{appendixpdfpage}           
+\label{pdf:Eve2:p2}       
+\includepdf[pages=2]{part2-Eve.pdf}
+
+\clearpage
+\refstepcounter{appendixpdfpage}          
+\label{pdf:Eve2:p3}    
+\includepdf[pages=3]{part2-Eve.pdf}

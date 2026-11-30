@@ -93,7 +93,6 @@
 
 % Hyperlinks im Dokument
 \usepackage[
-  german,
   unicode,        % Unicode in PDF-Attributen erlauben
   pdfusetitle,    % Titel, Autoren und Datum als PDF-Attribute
   pdfcreator={},  % ┐ PDF-Attribute säubern
@@ -108,9 +107,31 @@
 
 % Anhang als A, B nummerieren
 \usepackage[toc]{appendix}
-\newcommand{\appref}[1]{%
-  % #1 = Label des PDF‑Seiten‑Labels (z. B. app:sheet:2)
-  \autoref{app:sheet}‑\ref{#1}%
+% \newcommand{\appref}[1]{%
+%   % #1 = Label des PDF‑Seiten‑Labels (z. B. app:sheet:2)
+%   \autoref{app:sheet}‑\ref{#1}%
+% }
+
+\newcounter{appendixsec}
+\renewcommand{\theappendixsec}{\Alph{appendixsec}}
+\newcommand{\appendixsecautorefname}{Appendix}
+
+\newcounter{appendixpdf}
+\renewcommand{\theappendixpdf}{A.\arabic{appendixpdf}}
+\newcommand{\appendixpdfautorefname}{Appendix}
+
+\newcounter{appendixpdfpage}[appendixpdf]
+\renewcommand{\theappendixpdfpage}{\theappendixpdf.\arabic{appendixpdfpage}}
+\newcommand{\appendixpdfpageautorefname}{Appendix}
+\makeatletter
+\AtBeginDocument{%
+  \renewcommand{\appendixautorefname}{Appendix}%
+}
+\makeatother
+
+
+\addto\extrasenglish{%
+  \renewcommand{\appendixautorefname}{Appendix}%
 }
 
 % erweiterte Bookmarks im PDF
