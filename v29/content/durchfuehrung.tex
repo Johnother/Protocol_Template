@@ -44,7 +44,12 @@ For conducting the experiment first the bases and the bits are generated randoml
 For that the random number generator \enquote{RANDOM.ORG} \cite{random} is used. 
 The bases and bits are noted down on the sheets from the devices manual \cite{thorlabs_edu-qcry1}.
 \\
-Next the measurements without Eve are conducted. 
+Next the setup for measurements without Eve is tested.
+For that, the Lasers are set into setup mode, as explained above. 
+Then it is tested weather for each sended bit and each measurement setup, the correct result is given. 
+If that is not the case, some adjustments have to be made. 
+\\
+After that the measurements without Eve are conducted. 
 Because of that the components for Eve are taken out of the setup. 
 Then the bb84 protocol is cunducted.
 For that only the red laser is used.
@@ -61,9 +66,23 @@ The random string of bits is then send by Alice and recieved by Bob using the ra
 The recieved string is noted in the sheet. 
 \\
 After that Eve is put back into the setup.
-Both protocols are done the same way as explained above, with the exepetion that Eve measures the signal from Alice in a random basis. 
+At first the setup has to be tested again.
+This is done the same way as for the normal bb84 protocol.
+Ah sheet for the expected results can be found in \autoref{fig:testsetup}
+\\
+For the case, where Eve is involved, both protocols are done the same way as explained above, with the exepetion that Eve measures the signal from Alice in a random basis. 
 She then sends the recieved bit to Bob in the same basis, which she used for the measurement. 
 For both protocols the string of bits, which Bob recieved, is noted in the sheet. 
 \\
 The error rates can be calculated for both protocols.
 In addition those rates can be compared for the cases, where Eve is involved and where Eve is not involved.
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{images/testcode.png}
+    \caption{Sheet for testing the setup of the modified bb84 protocol with decoy states \cite{V29}.}
+    \label{fig:testsetup}
+\end{figure}
+
+\FloatBarrier
