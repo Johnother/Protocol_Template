@@ -3,6 +3,10 @@ import pandas as pd
 
 # BB88 protocol experiment without decoys
 
+def varratio(data):
+    p = len(data)/52
+    q = 1-p
+    return np.sqrt(p*q/52)
 
 df = pd.read_csv(
     "data/bb84_1.csv",
@@ -48,7 +52,7 @@ for i in range(len(bit)):
     else: continue
     
 print("-------------- Sifted bits for BB84 without Eve ----------------------------------")
-print(f"{len(sifted)} sifted bits. Ratio: {len(sifted)/52:.4f}")
+print(f"{len(sifted)} sifted bits. Ratio: {len(sifted)/52:.4f} +/- {varratio(sifted):.4f}")
 for i in range(len(sifted)):
     print(sifted[i])
 
@@ -61,7 +65,7 @@ for i in range(len(bit)):
     else: continue
     
 print("-------------- Sifted bits for BB84 with Eve ----------------------------------")
-print(f"{len(sifted)} sifted bits. Ratio: {len(sifted)/52:.4f}")
+print(f"{len(sifted)} sifted bits. Ratio: {len(sifted)/52:.4f} +/- {varratio(sifted):.4f}")
 for i in range(len(sifted)):
     print(sifted[i])
 
@@ -120,7 +124,7 @@ for i in range(len(bit)):
     else: continue
     
 print("-------------- Sifted bits for BB84 without Eve ----------------------------------")
-print(f"{len(sifted)} sifted bits. Ratio: {len(sifted)/52:.4f}")
+print(f"{len(sifted)} sifted bits. Ratio: {len(sifted)/52:.4f} +/- {varratio(sifted):.4f}")
 for i in range(len(sifted)):
     print(sifted[i])
 
@@ -133,7 +137,7 @@ for i in range(len(bit)):
     else: continue
     
 print("-------------- Sifted bits for BB84 with Eve ----------------------------------")
-print(f"{len(sifted)} sifted bits. Ratio: {len(sifted)/52:.4f}")
+print(f"{len(sifted)} sifted bits. Ratio: {len(sifted)/52:.4f} +/- {varratio(sifted):.4f}")
 for i in range(len(sifted)):
     print(sifted[i])
 
