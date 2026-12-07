@@ -5,7 +5,20 @@ The deviation of the measured rates from these statistically ideal rates gives a
 \newline\noindent
 Regardless of the encryption method, the sifted bit rate is expected to be $p_{\mathrm{sifted}} = \qty{50}{\percent}$. 
 This arises from the independent random number generation for the chosen bases of Alice and Bob.
-THe deviations from the calculated sifted bit rate in the standard- and decoy protocol are calculated with \autoref{eqn:relabw} and yield
+The deviations from the calculated sifted bit rate in the standard- and decoy protocol are calculated with \autoref{eqn:relabw} and yield
 \begin{align*}
     p_{\mathrm{sifted, std}} &= \qty{15.38}{\percent}\,, & p_{\mathrm{sifted, decoy}} &= \qty{11.54}{\percent}\,.
 \end{align*}
+These relatively large deviations are probably caused by the small dataset of $N = 52$ used for the statistics.
+For the two ratios the standard deviation is given by \autoref{eqn:sigma_p} and yields
+\begin{align*}
+    \sigma{\mathrm{sifted, std}} &= \qty{6.85}{\percent}\,, & \sigma{\mathrm{sifted, decoy}} &= \qty{6.89}{\percent}\,.
+\end{align*}
+This underlines the statement of insufficient data in the statistics to obtain ratios closer to the expectation value.
+\newline\noindent
+In both \autoref{subsec:standard} and \autoref{subsec:decoy} the QBER for the measurement without Eve intercepting the data stream is p_{\mathrm{QBER} = \qty{0}{\percent}}.
+Furthermore, the decoy error is also $p_{\mathrm{decoy}} = \qty{0}{\percent}$.
+These values are expected for a data transfer without interception, as only the same-basis measurements are looked at.
+Additionally, the value validates any external disturbances such as misalignment or faulty optical components.
+Because the value is zero for two seperate measurements, these disturbances can be ruled out as a systematic error source.
+\newline\noindent
