@@ -7,18 +7,43 @@ Regardless of the encryption method, the sifted bit rate is expected to be $p_{\
 This arises from the independent random number generation for the chosen bases of Alice and Bob.
 The deviations from the calculated sifted bit rate in the standard- and decoy protocol are calculated with \autoref{eqn:relabw} and yield
 \begin{align*}
-    p_{\mathrm{sifted, std}} &= \qty{15.38}{\percent}\,, & p_{\mathrm{sifted, decoy}} &= \qty{11.54}{\percent}\,.
+    \increment p_{\mathrm{sifted, std}} &= \qty{15.38}{\percent}\,, &\increment p_{\mathrm{sifted, decoy}} &= \qty{11.54}{\percent}\,.
 \end{align*}
 These relatively large deviations are probably caused by the small dataset of $N = 52$ used for the statistics.
 For the two ratios the standard deviation is given by \autoref{eqn:sigma_p} and yields
 \begin{align*}
-    \sigma{\mathrm{sifted, std}} &= \qty{6.85}{\percent}\,, & \sigma{\mathrm{sifted, decoy}} &= \qty{6.89}{\percent}\,.
+    \sigma_{\mathrm{sifted, std}} &= \qty{6.85}{\percent}\,, & \sigma_{\mathrm{sifted, decoy}} &= \qty{6.89}{\percent}\,.
 \end{align*}
 This underlines the statement of insufficient data in the statistics to obtain ratios closer to the expectation value.
 \newline\noindent
-In both \autoref{subsec:standard} and \autoref{subsec:decoy} the QBER for the measurement without Eve intercepting the data stream is p_{\mathrm{QBER} = \qty{0}{\percent}}.
+In both \autoref{subsec:standard} and \autoref{subsec:decoy} the QBER for the measurement without Eve intercepting the data stream is $p_{\mathrm{QBER} = \qty{0}{\percent}}$.
 Furthermore, the decoy error is also $p_{\mathrm{decoy}} = \qty{0}{\percent}$.
 These values are expected for a data transfer without interception, as only the same-basis measurements are looked at.
 Additionally, the value validates any external disturbances such as misalignment or faulty optical components.
 Because the value is zero for two seperate measurements, these disturbances can be ruled out as a systematic error source.
 \newline\noindent
+Since the introduction of an eavesdropper causes another $p=\qty{50}{\percent}$ of uncertainty in the prediction chain of the bases, the expected QBER is $p_{\mathrm{QBER, theo}} = \qty{25}{\percent}$.
+The QBER of the standard BB84 protocol is $p_{\mathrm{QBER}} = \qty{27.27}{\percent}$.
+This yields a relative deviation to the expected value of 
+\begin{equation*}
+    \increment p_{\mathrm{QBER, std}} = \qty{9.08}{\percent}\,.
+\end{equation*}
+The moderate deviation can be explained again by the low amount of statistics taken in the experiment.
+\newline\noindent
+In the BB84 protocol with decoys, the overall rate of wrongly assigned trits is still $p_{\mathrm{tot, theo}} = \qty{25}{\percent}$, because the statistics stay the same.
+But some of the wrongly assigned values are decoy values, which are not counted as wrong values in the QBER.
+Since this is one of four possible values and if no other effects contribute to the statistics between decoy and value errors, this yields a remaining rate of the QBER of $p_{\mathrm{QBER, theo}} = \qty{18.75}{\percent}$ and a $p_{\mathrm{decoy, theo}} = \qty{6.25}{\percent}$ decoy rate.
+With the calculated values from the experiment,
+\begin{align*}
+    p_{\mathrm{QBER, exp}} &= \qty{13.4}{\percent}\,, & p_{\mathrm{decoy, exp}} &= \qty{8.7}{\percent}\,, & p_{\mathrm{tot, exp}} &= \qty{21.74}{\percent}\,,
+\end{align*}
+the relative deviations according to \autoref{eqn:relabw} are
+\begin{align*}
+    \increment p_{\mathrm{QBER, exp}} &= \qty{28.53}{\percent}\,, & \increment p_{\mathrm{decoy, exp}} &= \qty{39.2}{\percent}\,, & \increment p_{\mathrm{tot, exp}} &= \qty{13.4}{\percent}\,.
+\end{align*}
+The total error rate is within reasonable range of the theoretical value, if the deviation is again caused by the low statistics.
+The relative deviations for the QBER and the decoy rate are large compared to the relatie deviation of their sum.
+One explantion is again the small statistics, which gets even smaller in this case, because the basis value of the statistics is $N_{\mathrm{sifted}}$.
+Another reason for the large deviations could be external or technical influences on the sensors used in the setup.
+Furthermore, as Alice never sends a decoy value in this execution of the experiment, none of the correctly matched sifted values have a decoy state.
+This imbalance in the statistics could have additional influence in the case of small datasets like the ones used here.

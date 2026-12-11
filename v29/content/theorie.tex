@@ -1,82 +1,82 @@
 \section{Theory} \label{sec:theory}
 %In this section the theoretical background for this experiment is explained.
 Quantum cryptography is a method of cryptography which makes use of the uncertainty priciple of quantum mechanics.
-In cryptography the sender is refered to as Alice and the reciever is refered to as Bob. %, except if you have an exercise in modern quantum computing and quantum simulation where, for unknown reasons, the sender is Bob instead of Alice and the reciever Alice.
-A message is encrypted with a key, which has to be generated in beforehand. 
-THe security of quantum key distribution is based on the fact that quantum mechanical states collapse after measurement and on the no-cloning theorem \cite{riggs_2022}.
+In cryptography the sender is referred to as Alice and the reciever is referred to as Bob. %, except if you have an exercise in modern quantum computing and quantum simulation where, for unknown reasons, the sender is Bob instead of Alice and the reciever Alice.
+A message is encrypted with a key, which has to be generated beforehand. 
+The security of quantum key distribution is based on the fact that quantum mechanical states collapse after measurement and on the no-cloning theorem \cite{riggs_2022}.
 The latter states that a single quantum state cannot be cloned. 
-Therefor an eavesdropper, which is refered to as Eve, cannot measure a transmitted quantum state wihtout destroying it. 
-In this experiment the quantum key distribution protocol BB84 which makes use of photn polarisation states, is used. 
+Therefore an eavesdropper, which is referred to as Eve, cannot measure a transmitted quantum state wihtout destroying it. 
+In this experiment the quantum key distribution protocol BB84, which makes use of photon polarisation states, is used. 
 The theoretical background of this protocol and the implementation in this experiment is discussed in this section. 
 
 \subsection{One time pad}
-In cryptography a one time pad is a cipher, where the key has the same length as the message. 
-Besides that the message and the key are combined with the XOR operator \cite{lugrin_2023}.  
+In cryptography, a one time pad is a cipher, where the key has the same length as the message. 
+Besides that, the message and the key are combined with the XOR operator \cite{lugrin_2023}.  
 In this experiment a one time pad is used for encryption.
 
 \subsection{Polarisation states of photons}
-For the bb84 protocol in quantum cryptography photon polarisation states are used to transmitt information. 
-Here an eigenbasis for a linear polarized photon is used, so that the two eigenstates can be defined as the bit states 1 and 0.
-If a photon, which is polarized at an angle $\alpha$,is measured in such a basis, the probability for it to be measured in one of the two eigenstates is $\mathrm{cos}^2\left(\alpha\right)$ for one state and $\mathrm{sin}^2\left(\alpha\right)$.
+For the BB84 protocol in quantum cryptography photon polarisation states are used to transmit information. 
+Here, an eigenbasis for a linear polarized photon is used, so that the two eigenstates can be defined as the bit states 1 and 0.
+If a photon, which is polarized at an angle $\alpha$, is measured in such a basis, the probability for it to be measured in one of the two eigenstates is $\mathrm{cos}^2\left(\alpha\right)$ for one state and $\mathrm{sin}^2\left(\alpha\right)$ for the other state.
 For $\alpha = \frac{\pi}{2}$ the probability for both states is $\qty{50}{\percent}$.
-This is made use of for the bb84 protocol.
+This is made use of for the BB84 protocol.
 %For a photon, which is linearly polarized at the angle $\alpha$, the probability to traspass a polarisation filter at the angle $\beta$ is given by $\mathrm{cos}^2\left(\alpha - \beta \right)$.
-Here the two different bases of linear polarisation (+ and x), which have are at the angle $\frac{\pi}{2}$ to eachother, are used. 
+Here, the two different bases of linear polarisation (+ and \rotatebox[origin=c]{45}{+}), which stand at the angle $\frac{\pi}{2}$ to eachother, are used. 
 %These two bases are at an angle of $\frac{\pi}{2}$ to each other. 
 For each basis one state is defined as the bit $0$ and the other orthogonal state is defined as the bit $1$.
-Then if the photon is measured with the wrong basis, the information gets lost \cite{bennet_2014}. 
+Then, if the photon is measured with the wrong basis, the information gets lost \cite{bennet_2014}. 
 This encoding scheme is shown in \autoref{fig:encode_bb84}.
 \begin{figure}
     \centering
     \includegraphics[width=0.4\textwidth]{images/encode_bb84.png}
-    \caption{Encoding table for the bb84 protocol with photon polarisation states \cite{V29}.}
+    \caption{Encoding table for the BB84 protocol with photon polarisation states \cite{V29}.}
     \label{fig:encode_bb84}
 \end{figure}
 \FloatBarrier
 
 
 \subsection{Quantum cryptography with the bb84 protocol}
-For the bb84 a random sting of bits is generated and then transmitted from Alice to Bob. s
-For each transmitted bit Alice and Bob will chose a basis indiviually and randomly. 
-Then Alice and Bob share their used bases publicly and toss away every bit, where their bases differ. 
+For the BB84 a random sting of bits is generated and then transmitted from Alice to Bob.
+For each transmitted bit Alice and Bob will choose a basis individually and randomly. 
+Then Alice and Bob share their used bases publicly and toss away every bit where their bases differ. 
 The key is determined from the rest of the bits \cite{bennet_2014}.  %Quelle sollte passen 
 \\
 Eve does not know the bases of Alice, so she can only choose random bases for the measurement while intercepting the bits. 
 After that she will send the bit she recieved with the same basis. 
-If her basis differs from Alices basis, the information is destroyed due to the measurement. 
-Thats why Alice and Bob can determine weather an Eve was involved or not, by sacrifycing some of their bits, where they used the same basis, and compare the bits actual information via a public channel. 
-According to statistics the randomly chosen bases of Eve, will lead to $\qty{25}{\percent}$ of the compared bits to be unequal, if an Eve was involved \cite{bennet_2014}.
+If her basis differs from Alice's basis, the information is destroyed due to the measurement. 
+That is why Alice and Bob can determine whether an Eve was involved or not, by sacrificing some of their bits, where they used the same basis, and compare the bit's actual information via a public channel. 
+According to binomial statistics, the randomly chosen bases of Eve will lead to $\qty{25}{\percent}$ of the compared bits to be unequal, if an Eve was involved \cite{bennet_2014}.
 
 
 
 \subsection{Photon number splitting attack and decoy states}
-Although the bb84 protocol is perfectly secure in theory, in reality is is not, becuase there is no perfect single photon source. 
+Although the BB84 protocol is perfectly secure in theory, in reality is is not, because there is no perfect single photon source. 
 If some pulses have more then one photon, Eve can do a photon number splitting (PNS) attack. 
-For that Eve blocks all single photon pulses and splits of photons from pulses with more than one photon. 
-Then Eve can measure the photon, which she has split of, without Alice and Bob noticing it.
+For that Eve blocks all single photon pulses and splits off photons from pulses with more than one photon. 
+Then Eve can measure the photon, which she has split off, without Alice and Bob noticing it.
 \\ 
 This PNS attack can be countered by introducing decoy states. 
-These states are hard to distinguishe from normal signal states for Eve, which leads to her beeing detectable although using PNS attacks \cite{riggs_2022}.
+These states are hard to distinguish from normal signal states for Eve, which leads to her being detectable although her using PNS attacks \cite{riggs_2022}.
 
 
 \subsection{Implementing decoy states with different wavelengths}
-In practice these decoy states can be realised by using states with higher photon numbers and defining signal and decoy states by the number photons or in other words the intensity. 
-For this method one can determine, wheather Eve is involved, whithout sacrifycing some of the bits, for which Alice and Bob used the same basis \cite{V29}. 
+In practice these decoy states can be realised by using states with higher photon numbers and defining signal and decoy states by the number of photons, which corresponds to the intensity. 
+For this method it can be determined whether Eve is involved, whithout sacrificing some of the bits, for which Alice and Bob used the same basis \cite{V29}. 
 \\
-For this experiment it will be realised with a second wavelength, which is a simplifyed version usefull for educational pruposes. 
+For this experiment it will be realised with a second wavelength, which is a simplifyed version usefull for educational purposes. 
 The modified coding table for this protocol is found in \autoref{fig:encode_decoy}.
 For each basis one state is not used, which acts as the decoy state. 
 If Eve is not involved, the decoy states should not show up after Alice and Bob discarded all bits where their bases differed \cite{riggs_2021}. 
 \\
-To test reliably weather an Eve is involved, for this simplifyed protocol, the campared bits need to be used.
-In order to do so the quantum bit error rate (QBER) can be calculated. 
+To test reliably whether an Eve is involved, for this simplified protocol the compared bits need to be used.
+In order to do so, the quantum bit error rate (QBER) can be calculated. 
 It is given by
 \begin{equation}
-    p_{\mathrm{QBER}} = \frac{N_{\mathrm{error}}}{N_{\mathrm{sifted bits}}} \, .
+    p_{\mathrm{QBER}} = \frac{N_{\mathrm{error}}}{N_{\mathrm{sifted}}} \, .
     \label{eqn:qber}
 \end{equation}
-Here $N_{\mathrm{error}}$ is the number of incorrect bits, when comparing Alices and Bobs string of bits.
-$N_{\mathrm{sifted bits}}$ is the number of bits which are compared.
+Here $N_{\mathrm{error}}$ is the number of incorrect bits, when comparing Alice's and Bob's string of bits.
+$N_{\mathrm{sifted}}$ is the number of bits which are compared.
 The percentage of sifted bits is given by
 \begin{equation}
     p_{\mathrm{sifted}} = \frac{N_{\mathrm{sifted}}}{N_{\mathrm{tot}}} \, .
@@ -85,15 +85,15 @@ The percentage of sifted bits is given by
 Another quantity to test, if Eve is involved, is the decoy fraction in the number of compared bits.
 It is calculated by
 \begin{equation}
-    p_{\mathrm{decoy}} = \frac{N_{\mathrm{decoy}}}{N_{\mathrm{sifted bits}}} \, ,
+    p_{\mathrm{decoy}} = \frac{N_{\mathrm{decoy}}}{N_{\mathrm{sifted}}} \, ,
     \label{eqn:decoy}
 \end{equation}
-where $N_{\mathrm{decoy}}$ is the number of decoy, that Bob measured in the compared bits. 
+where $N_{\mathrm{decoy}}$ is the number of decoy states, that Bob measured in the compared bits. 
 These errors are expected to increase significantly, when Eve is involved, compared to the case where Eve is not involved \cite{V29}.
 \begin{figure}
     \centering
     \includegraphics[width=0.5\textwidth]{images/encode_decoy.png}
-    \caption{Encoding table for the modified bb84 protocol with two wavelengths, which is denoted by the two different colors \cite{V29}.}
+    \caption{Encoding table for the modified BB84 protocol with two wavelengths, which is denoted by the two different colors \cite{V29}.}
     \label{fig:encode_decoy}
 \end{figure}
 \FloatBarrier
@@ -128,10 +128,11 @@ These errors are expected to increase significantly, when Eve is involved, compa
 %\end{equation*}
 In this experiment, the data follows binomial statistics, in which the standard deviation of the ratio of correct values is given as
 \begin{equation}
-    \sigma_{p} = \sqrt{\frac{p\left(1-p\right)}}{N}\,.
+    \sigma_{p} = \sqrt{\frac{p\left(1-p\right)}{N}}\,.
     \label{eqn:sigma_p}
 \end{equation}
-%
+Here, $p$ is the probability of the \enquote{positive} outcome, $1-p$ is the counterprobability of that outcome and $N$ is the total number of outcomes.
+%   
 The relative deviation of an experimental parameter from the theoretical parameter is given by~\cite{relabw}
 \begin{equation}
     \increment x_{\mathrm{rel}} = \left| \frac{x_{\mathrm{\exp}}-x_{\mathrm{theo}}}{x_{\mathrm{theo}}}\right|\, .
