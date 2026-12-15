@@ -1,0 +1,47 @@
+\section{Results and evaluation}
+\label{sec:Auswertung}
+%
+Calculations with the resulting data are done digitally with the programming language \enquote{Python}.
+Multiple packages are used, such as \enquote{Matplotlib}~\cite{matplotlib} for creating graphics, \enquote{SciPy}~\cite{scipy} for physics constants and curve-fitting and \enquote{Numpy}~\cite{numpy} for data management and math support.
+The uncertainty management as stated in \autoref{sec:fehlerrechnung} is done with the \enquote{Uncertainties}-package~\cite{uncertainties}.
+%
+
+\begin{table}
+  \centering
+  \caption{Sifted bits in the standard BB84 experiment, with Eve intercepting the message.}
+  \label{tab:sifted_E1}
+  \sisetup{table-format=1.1, per-mode=reciprocal}
+  \begin{tblr}{
+      colspec = {S[table-format=2] S[table-format=1] S[table-format=1] || S[table-format=2] S[table-format=1] S[table-format=1] || S[table-format=2] S[table-format=1] S[table-format=1]},
+      row{1} = {guard, mode=math},
+    }
+    \toprule
+    \text{Bit Number} & \text{Alice} & \text{Bob} & \text{Bit Number} & \text{Alice} & \text{Bob} & \text{Bit Number} & \text{Alice} & \text{Bob} \\
+    \midrule
+        3  & 0 & 0 & 15 & 1 & 0 & 42 & 1 & 1 \\
+        4  & 0 & 0 & 18 & 1 & 1 & 44 & 0 & 0 \\
+        5  & 0 & 0 & 19 & 0 & 1 & 46 & 1 & 0 \\
+        6  & 1 & 1 & 20 & 1 & 1 & 47 & 1 & 1 \\
+        9  & 1 & 1 & 29 & 0 & 0 & 48 & 1 & 0 \\
+        10 & 1 & 1 & 31 & 0 & 0 & 51 & 1 & 1 \\
+        12 & 1 & 1 & 33 & 1 & 0 &    &   &   \\
+        13 & 1 & 1 & 40 & 1 & 0 &    &   &   \\
+    \bottomrule
+  \end{tblr}
+\end{table}
+\FloatBarrier\noindent
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
