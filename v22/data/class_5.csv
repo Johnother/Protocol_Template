@@ -1,0 +1,16 @@
+g2(0): T&A;0,997784864
+g2(0): T&B;1,00396684
+g2(0): T&A&B;0,893514846
+Counts: T;14930789,0
+Counts: A;7222584,00
+Counts: B;8453893,00
+Counts: T&A;26900,0000
+Counts: T&B;31681,0000
+Counts: T&A&B;51,0000000
+Capture Duration (s);20,0000000
+Rates (Hz): T;746539,450
+Rates (Hz): A;361129,200
+Rates (Hz): B;422694,650
+Rates (Hz): T&A;1345,00000
+Rates (Hz): T&B;1584,05000
+Rates (Hz): T&A&B;2,55000000
