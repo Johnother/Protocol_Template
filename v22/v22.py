@@ -103,7 +103,7 @@ ax.scatter(angle,coincidence_rate,marker="x",color="darkorange",label="coinciden
 x_lin = np.linspace(min(angle),max(angle),500)
 ax.plot(x_lin, cos_fit(x_lin, *popt),color="darkorchid", label="cosine fit")
 
-ax.set_xlabel(r"$\varphi$ [\textdegree]")
+ax.set_xlabel(r"$\varphi$ [$^\circ$]")
 ax.set_ylabel(r"Coincidence rate [Hz]")
 
 
