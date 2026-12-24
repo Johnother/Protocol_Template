@@ -44,6 +44,41 @@ print(f"g_hbt^2(0) ={g_hbt_mean} ± {g_hbt_std_mean}")
 
 
 
+#Grangier-Roger-Aspect
+print("\n Grangier-Roger-Aspect:")
+
+g_gra1 = []
+
+for i in range(1,11):
+    gra1_data = pd.read_csv(f"data/gra1_{i}.csv", sep=";", header=None, decimal=",")
+
+    g = gra1_data.iloc[2, 1]
+    g_gra1.append(g)
+
+g_gra1_mean = np.mean(g_gra1)
+g_gra1_std_mean = np.std(g_gra1, ddof=1) / np.sqrt(len(g_gra1))
+
+print("Measurement time: 1s")
+print(f"g_gra^2(0) ={g_gra1_mean} ± {g_gra1_std_mean}")
+
+
+g_gra2 = []
+
+for i in range(1,11):
+    gra2_data = pd.read_csv(f"data/gra2_{i}.csv", sep=";", header=None, decimal=",")
+
+    g = gra2_data.iloc[2, 1]
+    g_gra2.append(g)
+
+g_gra2_mean = np.mean(g_gra2)
+g_gra2_std_mean = np.std(g_gra2, ddof=1) / np.sqrt(len(g_gra2))
+
+print("Measurement time: 20s")
+print(f"g_gra^2(0) ={g_gra2_mean} ± {g_gra2_std_mean}")
+
+
+
+
 #maluses law
 print("\n Maluses law:")
 
@@ -79,4 +114,25 @@ fig.savefig("images/malus.pdf")
 
 print("fit parameters:")
 print(f"a = {a}")
-print(f"b = {a}")
+print(f"b = {b}")
+
+
+
+
+#Grangier-Roger-Aspect wiht classical light
+print("\n Grangier-Roger-Aspect with classical light:")
+
+g_class = []
+
+for i in range(1,11):
+    class_data = pd.read_csv(f"data/class_{i}.csv", sep=";", header=None, decimal=",")
+
+    g = class_data.iloc[2, 1]
+    g_class.append(g)
+
+g_class_mean = np.mean(g_class)
+g_class_std_mean = np.std(g_class, ddof=1) / np.sqrt(len(g_class))
+
+
+print(f"g_gra^2(0) ={g_class_mean} ± {g_class_std_mean}")
+
