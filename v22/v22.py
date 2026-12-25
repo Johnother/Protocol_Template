@@ -37,6 +37,8 @@ for i in range(1,11):
     g = hbt_data.iloc[0, 1]
     g_hbt.append(g)
 
+#print(g_hbt)
+
 g_hbt_mean = np.mean(g_hbt)
 g_hbt_std_mean = np.std(g_hbt, ddof=1) / np.sqrt(len(g_hbt))
 
@@ -59,10 +61,13 @@ for i in range(1,11):
     g = gra1_data.iloc[2, 1]
     g_gra1.append(g)
 
+print("Measurement time: 1s")
+#print(g_gra1)
+
 g_gra1_mean = np.mean(g_gra1)
 g_gra1_std_mean = np.std(g_gra1, ddof=1) / np.sqrt(len(g_gra1))
 
-print("Measurement time: 1s")
+
 print(f"g_gra^2(0) ={g_gra1_mean} ± {g_gra1_std_mean}")
 
 
@@ -75,10 +80,13 @@ for i in range(1,11):
     g = gra2_data.iloc[2, 1]
     g_gra2.append(g)
 
+print("Measurement time: 20s")
+#print(g_gra2)
+
 g_gra2_mean = np.mean(g_gra2)
 g_gra2_std_mean = np.std(g_gra2, ddof=1) / np.sqrt(len(g_gra2))
 
-print("Measurement time: 20s")
+
 print(f"g_gra^2(0) ={g_gra2_mean} ± {g_gra2_std_mean}")
 
 
@@ -134,6 +142,8 @@ for i in range(1,11):
 
     g = class_data.iloc[2, 1]
     g_class.append(g)
+
+#print(g_class)
 
 g_class_mean = np.mean(g_class)
 g_class_std_mean = np.std(g_class, ddof=1) / np.sqrt(len(g_class))

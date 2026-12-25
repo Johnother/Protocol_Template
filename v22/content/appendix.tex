@@ -2,29 +2,31 @@
 \section{Appendix}
 \begin{table}
   \centering
-  \caption{$\alpha$-particle count $N$ with respect to the scattering angle $\theta$ of the undisturbed particle beam, as well as the vacuum chamber pressure $p$ with $\increment t = \qty{90}{\second}$ measuring time. }
-  \label{tab:calibration}
+  \caption{Atomatically calculated correlation functions für HBT- and GRA-experiments.}
+  \label{tab:g}
   \sisetup{table-format=1.1, per-mode=reciprocal}
   \begin{tblr}{
-      colspec = {S[table-format=2.0] S[table-format=1.1] S[table-format=4.0] S[table-format=2.2] S[table-format=3.0] S[table-format=2.1] S[table-format=1.1]},
-      row{1} = {guard, mode=math},
-      vline{2,4,7} = {2}{-}{text=\clap{$\pm$}},
+      colspec = {c || S[table-format=1.3] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3]},
+      row{1-4} = {guard, mode=math},
+          vline{3} = {1,3-Z}{solid},   
+          vline{5} = {2-Z}{solid}, 
     }
     \toprule
-    \SetCell[c=2]{c} \theta \mathbin{/} \unit{\degree} & & \SetCell[c=2]{c} N & & \increment t \mathbin{/} \unit{\second} & \SetCell[c=2]{c} p \mathbin{/} \unit{\milli\bar} & \\
+    \text{experiment} & \text{HBT} & \SetCell[c=3]{c} \text{GRA} & & \\
+    \text{light} & \SetCell[c=3]{c} \text{quantum} & & & \text{classical} \\
+    t_{\mathrm{measurement}} & \qty{20}{\second} & \qty{20}{\second} & \qty{1}{\second} & \qty{20}{\second} \\
+    \text{measurement} & g_{\mathrm{HBT}}^2\left(0\right) & g_{\mathrm{GRA}}^2\left(0\right) & g_{\mathrm{GRA}}^2\left(0\right) & g_{\mathrm{GRA}}^2\left(0\right) \\
     \midrule
-      -5 & 0.1 & 4    & 2     & 90 & 9.0 & 0.1 \\
-      -4 & 0.1 & 107  & 10.34 & 90 & 9.0 & 0.1 \\
-      -3 & 0.1 & 358  & 18.92 & 90 & 8.9 & 0.1 \\
-      -2 & 0.1 & 835  & 28.90 & 90 & 9.0 & 0.1 \\
-      -1 & 0.1 & 1506 & 38.81 & 90 & 8.8 & 0.1 \\
-      0  & 0.1 & 2087 & 45.68 & 90 & 7.6 & 0.1 \\
-      1  & 0.1 & 2317 & 48.14 & 90 & 8.1 & 0.1 \\
-      2  & 0.1 & 2197 & 46.87 & 90 & 8.2 & 0.1 \\
-      3  & 0.1 & 2063 & 45.42 & 90 & 8.4 & 0.1 \\
-      4  & 0.1 & 1651 & 40.63 & 90 & 8.6 & 0.1 \\
-      5  & 0.1 & 1019 & 31.92 & 90 & 8.8 & 0.1 \\
+        1  & 0.9984 & 0.0267 & 0.0229 & 0.7246 \\
+        2  & 0.9934 & 0.0217 & 0.0232 & 0.9444 \\
+        3  & 1.0024 & 0.0181 & 0.0224 & 0.8778 \\
+        4  & 1.0039 & 0.0242 & 0.0233 & 1.0542 \\
+        5  & 1.0058 & 0.0258 & 0.0226 & 0.8935 \\
+        6  & 0.9978 & 0.0214 & 0.0222 & 0.9236 \\
+        7  & 0.9981 & 0.0247 & 0.0236 & 1.0966 \\
+        8  & 1.0075 & 0.0207 & 0.0236 & 1.2241 \\
+        9  & 0.9895 & 0.0246 & 0.0230 & 1.0216 \\
+        10 & 1.0061 & 0.0209 & 0.0233 & 1.0589 \\
     \bottomrule
   \end{tblr}
 \end{table}
-%
