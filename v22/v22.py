@@ -8,6 +8,8 @@ import pandas as pd
 def cos_fit(x, A, B):
     return A * np.cos(np.deg2rad(x - B))**2 
 
+def abw(exp, theo):
+    return np.abs((exp-theo)/theo)
 
 #pair source
 print("Pair source:")
@@ -41,6 +43,8 @@ g_hbt_std_mean = np.std(g_hbt, ddof=1) / np.sqrt(len(g_hbt))
 
 print(f"g_hbt^2(0) ={g_hbt_mean} ± {g_hbt_std_mean}")
 
+g_abw = abw(g_hbt_mean,1)
+print(f"delta g_hbt^2(0) = {g_abw}")
 
 
 
@@ -60,6 +64,7 @@ g_gra1_std_mean = np.std(g_gra1, ddof=1) / np.sqrt(len(g_gra1))
 
 print("Measurement time: 1s")
 print(f"g_gra^2(0) ={g_gra1_mean} ± {g_gra1_std_mean}")
+
 
 
 g_gra2 = []
@@ -136,3 +141,5 @@ g_class_std_mean = np.std(g_class, ddof=1) / np.sqrt(len(g_class))
 
 print(f"g_gra^2(0) ={g_class_mean} ± {g_class_std_mean}")
 
+g_abw = abw(g_class_mean,2)
+print(f"delta g_gra^2(0) = {g_abw}")
