@@ -4,10 +4,52 @@
 Calculations with the resulting data are done digitally with the programming language \enquote{Python}.
 Multiple packages are used, such as \enquote{Matplotlib}~\cite{matplotlib} for creating graphics, \enquote{SciPy}~\cite{scipy} for physics constants and curve-fitting and \enquote{Numpy}~\cite{numpy} for data management and math support.
 The uncertainty management as stated in \autoref{sec:fehlerrechnung} is done with the \enquote{Uncertainties}-package~\cite{uncertainties}.
-%
-\subsection{Pair source}
 
-\subsection{Hanbury-Brown-Twiss}
+%Setup results erklären!!!
+
+
+
+\subsection{Evaluation for the experiment with the Pair source}
+At first the results for the experiment with the pair source are evaluated in this subsection.
+The measured count rate, which are relevant for calculating the correlation funcion, as well as the used time window can be found in \autoref{tab:pair_source}.
+With this data the correlation funtion can be calculated according to \autoref{eqn:g_ps}.
+This results in
+\begin{equation*}
+  g_{\mathrm{PS}}^2\left(0\right) = \num{81.59} \, .
+\end{equation*}
+
+\begin{table}
+  \centering
+  \caption{Measured count rates and the used time window for the experiment with the pair source.}
+  \label{tab:pair_source}
+  \sisetup{table-format=1.1, per-mode=reciprocal}
+  \begin{tblr}{
+      colspec = {
+        S[table-format=6.0]
+        S[table-format=6.0]
+        S[table-format=5.0]
+        S[table-format=1.0e-1]
+      },
+      row{1} = {guard, mode=math},
+    }
+    \toprule
+    R_{\mathrm{T}} \, / \, [\unit{\hertz}] & R_{\mathrm{A}} \, / \, [\unit{\hertz}] & R_{\mathrm{TA}} \, / \, [\unit{\hertz}] & \symup{\Delta} t \, / \, [\unit{\second}]\\
+    \midrule
+        438439  & 436654 & 78101 & \num{5e-9} \\
+    \bottomrule
+  \end{tblr}
+\end{table}
+\FloatBarrier
+\subsection{Evaluation for the HBT experiment}
+The results for the HBT experiment can be found in \autoref{tab:g}. 
+For each of the ten measurements the correlation function is now calculated automatically by the programm used for the measurements according to \autoref{eqn:g_hbt} \cite{V22}. 
+%This holds for all of the following evaluations.
+\\
+From the ten measurements the mean value of the correlation function is calculated with \autoref{eqn:mittelwert}, \autoref{eqn:standardabweichung} and \autoref{eqn:standardmittelwert}.
+The mean value, which represents the overall result of this experiment, is given by
+\begin{equation*}
+  \bar{g_{\mathrm{HBT}}^2\left(0\right)} = \num{1.00028(186)} \, .
+\end{equation*}
 
 \subsection{Grangier-Roger-Aspect}
 
