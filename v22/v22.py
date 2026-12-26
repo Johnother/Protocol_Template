@@ -96,11 +96,11 @@ print(f"g_gra^2(0) ={g_gra2_mean} ± {g_gra2_std_mean}")
 print("\n Maluses law:")
 
 malus_data = pd.read_csv("data/malus.csv", sep=";", decimal=",", usecols=[0, 1, 2])
-
+malus_data = malus_data.sort_values(by=malus_data.columns[0])
 
 angle = malus_data.iloc[:, 0].to_numpy()
 coincidence_rate = malus_data.iloc[:, 1].to_numpy()
-g2 = malus_data.iloc[:, 2].to_numpy()
+g2_malus = malus_data.iloc[:, 2].to_numpy()
 
 
 
@@ -111,13 +111,13 @@ b = ufloat(popt[1], perr[1])
 
 
 fig, ax = plt.subplots(layout="constrained")
-ax.scatter(angle,coincidence_rate,marker="x",color="darkorange",label="coincidence rate")
+ax.scatter(angle,coincidence_rate,marker="x",color="darkorange",label="Coincidence rate")
 
 x_lin = np.linspace(min(angle),max(angle),500)
-ax.plot(x_lin, cos_fit(x_lin, *popt),color="darkorchid", label="cosine fit")
+ax.plot(x_lin, cos_fit(x_lin, *popt),color="cornflowerblue", label="cosine fit")
 
 ax.set_xlabel(r"$\varphi$ [$^\circ$]")
-ax.set_ylabel(r"Coincidence rate [Hz]")
+ax.set_ylabel(r"$R_{\mathrm{TB}}$ [Hz]")
 
 
 ax.grid()
@@ -128,6 +128,21 @@ fig.savefig("images/malus.pdf")
 print("fit parameters:")
 print(f"a = {a}")
 print(f"b = {b}")
+
+fig, ax = plt.subplots(layout="constrained")
+ax.plot(angle,g2_malus,marker="x",color="darkorchid",label="Correlation function")
+
+
+ax.set_xlabel(r"$\varphi$ [$^\circ$]")
+ax.set_ylabel(r"$g_{\mathrm{GRA}}^2(0)$ [1]")
+
+
+ax.grid()
+ax.legend()
+
+fig.savefig("images/malus_g.pdf")
+
+
 
 
 

@@ -4,19 +4,23 @@
 Calculations with the resulting data are done digitally with the programming language \enquote{Python}.
 Multiple packages are used, such as \enquote{Matplotlib}~\cite{matplotlib} for creating graphics, \enquote{SciPy}~\cite{scipy} for physics constants and curve-fitting and \enquote{Numpy}~\cite{numpy} for data management and math support.
 The uncertainty management as stated in \autoref{sec:fehlerrechnung} is done with the \enquote{Uncertainties}-package~\cite{uncertainties}.
+The discussion of these results follows in the next section. 
 
-%Setup results erklären!!!
+\textbf{Setup results erklären!!!}
 
 
 
 \subsection{Evaluation for the experiment with the Pair source}
 At first the results for the experiment with the pair source are evaluated in this subsection.
 The measured count rate, which are relevant for calculating the correlation funcion, as well as the used time window can be found in \autoref{tab:pair_source}.
-With this data the correlation funtion can be calculated according to \autoref{eqn:g_ps}.
+With this data the correlation funtion $g_{\mathrm{GRA, classical}}^2\left(0\right) = 2$ can be calculated according to \autoref{eqn:g_ps}.
 This results in
 \begin{equation*}
   g_{\mathrm{PS}}^2\left(0\right) = \num{81.59} \, .
 \end{equation*}
+Since that value is much larger than one, is shows that the light is not correlated in the experiment with the pair source, as it is expected. 
+\textbf{eventuell Poisson Fehler hinzufügen!}
+
 
 \begin{table}
   \centering
@@ -41,31 +45,98 @@ This results in
 \end{table}
 \FloatBarrier
 \subsection{Evaluation for the HBT experiment}
-The results for the HBT experiment can be found in \autoref{tab:g}. 
+The results for the correlation function $g_{\mathrm{HBT}}^2\left(0\right)$ of the HBT experiment can be found in \autoref{tab:g}. 
 For each of the ten measurements the correlation function is now calculated automatically by the programm used for the measurements according to \autoref{eqn:g_hbt} \cite{V22}. 
 %This holds for all of the following evaluations.
 \\
 From the ten measurements the mean value of the correlation function is calculated with \autoref{eqn:mittelwert}, \autoref{eqn:standardabweichung} and \autoref{eqn:standardmittelwert}.
 The mean value, which represents the overall result of this experiment, is given by
 \begin{equation*}
-  \bar{g_{\mathrm{HBT}}^2\left(0\right)} = \num{1.00028(186)} \, .
+  \bar{g}_{\mathrm{HBT}}^2\left(0\right) = \num{1.00028(186)} \, .
 \end{equation*}
+Since this result for the correlation funktion is greater than one, it shows, that the measured Photons are not correlated in the HBT experiment. 
+The theoretical expectation for coherent light is exactly $g_{\mathrm{HBT}}^2\left(0\right)=1$, so the result is very close to that expectation. 
 
-\subsection{Grangier-Roger-Aspect}
 
-\subsection{Maluses law}
+
+
+\subsection{Evaluation for the GRA experiment with quantum light}
+The GRA experiment with quantum light was performed with a measurement time of $t_{\mathrm{measurement}}=\qty{1}{\second}$ and also with a measurement time of $t_{\mathrm{measurement}}=\qty{20}{\second}$.
+For both measurement times the measurement was conducted ten times. 
+The results for the correlation function $g_{\mathrm{GRA}}^2\left(0\right)$ can be found in \autoref{tab:g}.
+Analogous to the evaluation of the HBT experiment these correlation functions are calculated automatically according to \autoref{eqn:g_gra} \cite{V22}.
+\\
+With \autoref{eqn:mittelwert}, \autoref{eqn:standardabweichung} and \autoref{eqn:standardmittelwert} the mean value of the correlation funciton is calculated for both series of measurements.
+This results in 
+\begin{align*}
+  \bar{g}_{\mathrm{GRA},\qty{1}{\second}}^2\left(0\right) &= \num{0.0229(9)} \quad \mathrm{and} \\
+  \bar{g}_{\mathrm{GRA},\qty{20}{\second}}^2\left(0\right) &= \num{0.0230(2)} 
+\end{align*}
+for the two different measurement times. 
+Both results are very similar and also very close to the theoretical value of $g_{\mathrm{GRA, quantum}}^2\left(0\right) = 0$ for quantum light.
+Its apparent, that the uncertainty for the result with the smaller measurement time is a bit larger. 
+In addition both results show, that the measured photons are indeed correlated, because both results are smaller than $0.5$.
+
+
+
+\subsection{Evaluation of the GRA experiment with classical light}
+The Evaluation for the GRA experiment with classical light is completely analogous to the evaluation of the GRA experiment with quantum light. 
+The results can be found in \autoref{tab:g}, where the correlation function $g_{\mathrm{GRA}}^2\left(0\right)$ is calculated automatically according to \autoref{eqn:g_gra} \cite{V22}.
+\\
+Again the result 
+\begin{equation*}
+  \bar{g}_{\mathrm{GRA, classical}}^2\left(0\right) = \num{0.98(5)} 
+\end{equation*}
+is obtained by using \autoref{eqn:mittelwert}, \autoref{eqn:standardabweichung} and \autoref{eqn:standardmittelwert}.
+The expectation for classical light is $g_{\mathrm{GRA, classical}}^2\left(0\right) = 2$. 
+The experimental result though is close to one.
+Hence it would actually hint for coherent light, since the expected value for coherent light is $g_{\mathrm{GRA, coherent}}^2\left(0\right) = 1$. 
+
+
+
+
+\subsection{Evaluation of the experiment for Maluses law}
+The results for the coincidence rate $R_{\mathrm{TB}}$ and the correlation function $g_{\mathrm{GRA}}^2(0)$ depending on the angle $\theta$ of the polarisation filter 
+for the experiment to examine malulses law can be found in \autoref{tab:malus}. 
+Once more the correlation functions $g_{\mathrm{GRA}}^2\left(0\right)$ are calculated automatically according to \autoref{eqn:g_gra} \cite{V22}.
+The datasets are plotted in \autoref{fig:maluses_law} for the coincidence rate and in \autoref{fig:malus_g} for the correlation function. 
+\\
+Since according to Maluses law the intensity of a light beam follows a cosine function depedning on the polarisation angle, the coincidence rate also follows a cosine function.
+Therefore a cosine fit function of the form 
+\begin{equation*}
+  f\left(x\right) = A \cos \left(x + B\right)
+\end{equation*}
+is applied to the measurement data of the coincidence rate.
+The fit parameters yield
+\begin{align*}
+  A &= \qty{4.48(8)e4}{\hertz} \quad \mathrm{and} \\
+  B &= \qty{6.7(9)}{\degree} \, . 
+\end{align*}
+It stands out, that one maximum is smaller than the other one. 
+Besides that the fit parameter $B$ shows that there is a small offset of $\qty{6.7(9)}{\degree}$. 
+Nevertheless, it is clearly visible, that the coincidence rate follows the cosine of maluses law. 
+\\
+The values for the correlation functions are all smaller than $0.5$, as it is expected, because the nature of the used light in this experiment is also quantum. 
+The two values for $\theta = \qty{90}{\degree}$ and $\theta = \qty{100}{\degree}$ at the minimum of the cosine function stand out, 
+because they are greater than the rest of the values with $g_{\mathrm{GRA}}^2\left(0\right) \approx \num{0.06}$. 
+
 \begin{figure}
   \centering
-  \includegraphics[width=0.5\textwidth]{images/malus.pdf}
-  \caption{Plot of the coincidence rate for the measurement of maluses law with a cosine fit function.}
+  \includegraphics[width=0.7\textwidth]{images/malus.pdf}
+  \caption{Plot of the coincidence rate $R_{\mathrm{TB}}$ for the measurement of maluses law depending on the angle $\theta$ of the polarisation filter with a cosine fit function.}
   \label{fig:maluses_law}
+\end{figure}
+\begin{figure}
+  \centering
+  \includegraphics[width=0.7\textwidth]{images/malus_g.pdf}
+  \caption{Plot of the correlation function $g_{\mathrm{GRA}}^2(0)$ for the measurement of maluses law depending on the angle $\theta$ of the polarisation filter.}
+  \label{fig:malus_g}
 \end{figure}
 \FloatBarrier
 
-\subsection{Grangier-Roger-Aspect with classical light}
 
 
-\FloatBarrier\noindent
+
 
 
 

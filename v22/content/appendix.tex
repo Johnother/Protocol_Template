@@ -2,18 +2,18 @@
 \section{Appendix}
 \begin{table}
   \centering
-  \caption{Atomatically calculated correlation functions für HBT- and GRA-experiments.}
+  \caption{Measurement serieses of the atomatically calculated correlation functions $g^2\left(0\right)$ for the HBT and the GRA experiments.}
   \label{tab:g}
   \sisetup{table-format=1.1, per-mode=reciprocal}
   \begin{tblr}{
       colspec = {c || S[table-format=1.3] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3]},
       row{1-4} = {guard, mode=math},
-          vline{3} = {1,3-Z}{solid},   
+          vline{3} = {1-Z}{solid},   
           vline{5} = {2-Z}{solid}, 
     }
     \toprule
     \text{experiment} & \text{HBT} & \SetCell[c=3]{c} \text{GRA} & & \\
-    \text{light} & \SetCell[c=3]{c} \text{quantum} & & & \text{classical} \\
+    \text{light} & & \SetCell[c=2]{c} \text{quantum} & & \text{classical} \\
     t_{\mathrm{measurement}} & \qty{20}{\second} & \qty{20}{\second} & \qty{1}{\second} & \qty{20}{\second} \\
     \text{measurement} & g_{\mathrm{HBT}}^2\left(0\right) & g_{\mathrm{GRA}}^2\left(0\right) & g_{\mathrm{GRA}}^2\left(0\right) & g_{\mathrm{GRA}}^2\left(0\right) \\
     \midrule
@@ -27,6 +27,71 @@
         8  & 1.0075 & 0.0207 & 0.0236 & 1.2241 \\
         9  & 0.9895 & 0.0246 & 0.0230 & 1.0216 \\
         10 & 1.0061 & 0.0209 & 0.0233 & 1.0589 \\
+    \bottomrule
+  \end{tblr}
+\end{table}
+
+% \begin{table}
+%   \centering
+%   \caption{Measurement of the coincidence rate $R_{\mathrm{TB}}$ and the correlation function $g_{\mathrm{GRA}}^{2}\left(0\right)$ depending on the angle $\theta$ of the polarisation filter for the experiment to examine maluses law.}
+%   \label{tab:malus}
+%   \sisetup{table-format=1.1, per-mode=reciprocal}
+%   \begin{tblr}{
+%       colspec = {S[table-format=2.0] || S[table-format=5.0] | S[table-format=1.3]},
+%       row{1} = {guard, mode=math},
+%     }
+%     \toprule
+%     \theta \,/\, [\unit{\degree}] & R_{\mathrm{TB}} \,/\, [\unit{\hertz}] & g_{\mathrm{GRA}}^{2}\left(0\right) \,/\,[1] \\
+%     \midrule
+%     0   & 45606 & 0.038 \\
+%     10  & 46329 & 0.040 \\
+%     20  & 43844 & 0.038 \\
+%     30  & 39080 & 0.030 \\
+%     40  & 32776 & 0.038 \\
+%     50  & 24247 & 0.039 \\
+%     60  & 15984 & 0.037 \\
+%     70  & 8869  & 0.038 \\
+%     80  & 3351  & 0.046 \\
+%     90  & 408   & 0.067 \\
+%     100 & 401   & 0.067 \\
+%     110 & 3147  & 0.046 \\
+%     120 & 8315  & 0.037 \\
+%     130 & 15303 & 0.039 \\
+%     140 & 22957 & 0.039 \\
+%     150 & 30264 & 0.039 \\
+%     160 & 35533 & 0.037 \\
+%     170 & 38083 & 0.038 \\
+%     180 & 37426 & 0.036 \\
+%     \bottomrule
+%   \end{tblr}
+% \end{table}
+
+\begin{table}
+  \centering
+  \caption{Measurement of the coincidence rate $R_{\mathrm{TB}}$ and the correlation function $g_{\mathrm{GRA}}^{2}(0)$ as a function of the angle $\theta$ of the polarisation filter to examine Malus's law.}
+  \label{tab:malus}
+  \begin{tblr}{
+      colspec = {
+        S[table-format=2.0] | S[table-format=5.0] | S[table-format=1.3]
+        ||
+        S[table-format=3.0] | S[table-format=5.0] | S[table-format=1.3]
+      },
+      row{1} = {guard, mode=math},
+    }
+    \toprule
+    \theta \mathbin{/} \unit{\degree} & R_{\mathrm{TB}} \mathbin{/} \unit{\hertz} & g_{\mathrm{GRA}}^{2}(0) &
+    \theta \mathbin{/} \unit{\degree} & R_{\mathrm{TB}} \mathbin{/} \unit{\hertz} & g_{\mathrm{GRA}}^{2}(0) \\
+    \midrule
+    0  & 45606 & 0.038 & 100 & 401   & 0.067 \\
+    10 & 46329 & 0.040 & 110 & 3147  & 0.046 \\
+    20 & 43844 & 0.038 & 120 & 8315  & 0.037 \\
+    30 & 39080 & 0.030 & 130 & 15303 & 0.039 \\
+    40 & 32776 & 0.038 & 140 & 22957 & 0.039 \\
+    50 & 24247 & 0.039 & 150 & 30264 & 0.039 \\
+    60 & 15984 & 0.037 & 160 & 35533 & 0.037 \\
+    70 & 8869  & 0.038 & 170 & 38083 & 0.038 \\
+    80 & 3351  & 0.046 & 180 & 37426 & 0.036 \\
+    90 & 408   & 0.067 &     &       &       \\
     \bottomrule
   \end{tblr}
 \end{table}
