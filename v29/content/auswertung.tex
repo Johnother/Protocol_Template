@@ -54,7 +54,9 @@ As obvious from \autoref{tab:sifted1}, the quantum bit error rate is
     p_{\mathrm{QBER}} = \qty{0}{\percent}\,,
 \end{equation}
 because there are no differences in the sifted bits recieved by Alice and Bob without Eve present.
+%
 \subsubsection{Probabilities with intercepting Eve}
+%
 The same data analysis is done for the experiment with Eve intercepting the bits, adding another $p = \qty{50}{\percent}$ chance of basis selection.
 The number of sifted bits stays unchanged, because for Alice and Bob the bases are used.
 Also, the same data is sent by Alice, as listed in \autoref{pdf:noEve1:p1}.
@@ -91,6 +93,7 @@ With \autoref{eqn:qber} this leads to a QBER of
 \end{equation}
 %
 \subsubsection{Transmitting a message}
+%
 With the sifted bits a key is made as a one-time pad with $N = 20$ bits length.
 The word that is transmitted is \enquote{HOME}.
 The encoding of the letters is done with binary addition according to the tables on \autoref{pdf:Eve1:p3}.
@@ -102,6 +105,7 @@ It is done in \autoref{pdf:noEve1:p1} and \autoref{pdf:noEve1:p2} and can be loo
 %
 \subsection{BB84 with decoy states}
 \label{subsec:decoy}
+%
 When introducing decoy states in this experiment, the green laser is added to the setup and trits of data are sent instead of bits.
 \newline\noindent
 Since the probability to choose a basis is the same, the ratio of sifted and total trits, $p_{\mathrm{sifted}}$, should stay the same as in the standard BB84 experiment.
