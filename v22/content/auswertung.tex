@@ -5,14 +5,27 @@ Calculations with the resulting data are done digitally with the programming lan
 Multiple packages are used, such as \enquote{Matplotlib}~\cite{matplotlib} for creating graphics, \enquote{SciPy}~\cite{scipy} for physics constants and curve-fitting and \enquote{Numpy}~\cite{numpy} for data management and math support.
 The uncertainty management as stated in \autoref{sec:fehlerrechnung} is done with the \enquote{Uncertainties}-package~\cite{uncertainties}.
 The discussion of these results follows in the next section. 
+\\
+First the experimental setup is adjusted as explained in \autoref{subsec:procedure}.
+The blue laser was set to a laser current of $\qty{40}{\nano\ampere}$ for the experiments with the BBO Crystal.
+For the experiement with the fluorescent filter the current is set to $\qty{22}{\nano\ampere}$.
+The count rates reached with the adjustment were constant and sufficiently high.
+As an example the reached currents in the alignment tab of the softwere can be found in \autoref{fig:alignment} for the alignment of the diodes T and B for the GRA experiment. 
+For all alignements the delay between any diodes was negligible, therefore the delay was set to $\qty{0}{\nano\second}$.
+The coincidence window for all experiments was set to $\qty{5}{\nano\second}$. 
 
-\textbf{Setup results erklären!!!}
-
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{images/alignment.png}
+  \caption{Reached count rates in the alignment tab for the alignment of the diodes T and B.}
+  \label{fig:alignment}
+\end{figure}
+\FloatBarrier
 
 
 \subsection{Evaluation for the experiment with the Pair source}
 At first the results for the experiment with the pair source are evaluated in this subsection.
-The measured count rate, which are relevant for calculating the correlation funcion, as well as the used time window can be found in \autoref{tab:pair_source}.
+The measured count rate, which are relevant for calculating the correlation funcion, as well as the already mentioned used coincidence window can be found in \autoref{tab:pair_source}.
 With this data the correlation funtion $g_{\mathrm{GRA, classical}}^2\left(0\right) = 2$ can be calculated according to \autoref{eqn:g_ps}.
 This results in
 \begin{equation*}
@@ -24,7 +37,7 @@ Since that value is much larger than one, is shows that the light is not correla
 
 \begin{table}
   \centering
-  \caption{Measured count rates and the used time window for the experiment with the pair source.}
+  \caption{Measured count rates and the used coincidence window for the experiment with the pair source.}
   \label{tab:pair_source}
   \sisetup{table-format=1.1, per-mode=reciprocal}
   \begin{tblr}{
