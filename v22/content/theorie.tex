@@ -22,19 +22,19 @@ gra
 \subsection{Relative deviation of experimental values}
 \label{sec:fehlerrechnung}
 To handle the uncertainties of the measurements the following formulas are used:
-The number of measured events of a photon detector in a time interval follows the Poisson distribution. 
-Therefore the uncertainty for $N$ measured events is given by 
-\begin{equation}
-    \mathrm{\Delta} N = \sqrt{N} \, .
-    \label{eqn:poisson_error}
-\end{equation}
-It follows that the relative uncertainty can be calculated using %\cite[11]{leo_1994}
-\begin{equation}
-    \frac{\mathrm{\Delta}N}{N} = \frac{1}{\sqrt{N}} \, .
-    \label{eqn:relative_poisson}
-\end{equation}
-\textbf{Stimmt das? Quelle?}
-\\
+%The number of measured events of a photon detector in a time interval follows the Poisson distribution. 
+%Therefore the uncertainty for $N$ measured events is given by 
+%\begin{equation}
+%    \mathrm{\Delta} N = \sqrt{N} \, .
+%    \label{eqn:poisson_error}
+%\end{equation}
+%It follows that the relative uncertainty can be calculated using %\cite[11]{leo_1994}
+%\begin{equation}
+%    \frac{\mathrm{\Delta}N}{N} = \frac{1}{\sqrt{N}} \, .
+%    \label{eqn:relative_poisson}
+%\end{equation}
+%\textbf{Stimmt das? Quelle?}
+%\\
 %\subsection{Mittelwert}
 The mean value is calculated with
 \begin{equation}
@@ -43,7 +43,7 @@ The mean value is calculated with
 \end{equation}
 %\subsection{Standardabweichung}
 \\
-The standard deviation is given by
+The standard deviation of the is given by
 \begin{equation}
 \sigma = \sqrt{\frac{1}{N - 1} \sum_{i=1}^{N} \left( x_i - \bar{x}_N \right)^2} \, .
 \label{eqn:standardabweichung}
@@ -55,12 +55,12 @@ The standard deviation of the mean value is given by
 \label{eqn:standardmittelwert}
 \end{equation}
 %%\subsection{Gaußsche Fehlerfortpflanzung}
-The deviation of a value derived from experimental parameters can be calculated using the Gaussian error propagation
-\begin{equation*}
-\Delta f = \sqrt{\sum_{i=1}^{N} \left( \frac{\partial f}{\partial x_i} \right)^2 \cdot (\Delta x_i)^2} \, .
-\label{eqn:fehlerfortpflanzung}
-\end{equation*}
-\\
+%The deviation of a value derived from experimental parameters can be calculated using the Gaussian error propagation
+%\begin{equation*}
+%\Delta f = \sqrt{\sum_{i=1}^{N} \left( \frac{\partial f}{\partial x_i} \right)^2 \cdot (\Delta x_i)^2} \, .
+%\label{eqn:fehlerfortpflanzung}
+%\end{equation*}
+%\\
 The relative deviation of an experimental parameter from the theoretical parameter is given by~\cite{relabw}
 \begin{equation}
     \increment x_{\mathrm{rel}} = \left| \frac{x_{\mathrm{\exp}}-x_{\mathrm{theo}}}{x_{\mathrm{theo}}}\right|\, .
